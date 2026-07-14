@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#425f56">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="The Witnessing Path">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="A quiet tracker for noticing whether seated observer practice is associated with witnessing in ordinary life.">
+  <title>The Witnessing Path</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="phone-shell" aria-label="The Witnessing Path app">
+    <header class="app-bar">
+      <div class="app-icon" aria-hidden="true">WP</div>
+      <div><p>Observer Practice</p><h1>The Witnessing Path</h1></div>
+      <button class="icon-button" id="installButton" type="button" hidden aria-label="Install app">+</button>
+    </header>
+
+    <section class="hero-card" aria-labelledby="todayDate">
+      <div class="scene image-scene" aria-hidden="true"><img src="hero.png" alt="" loading="eager"></div>
+      <div class="today-row"><div><p class="label">Today</p><h2 id="todayDate">Loading</h2></div><div class="status-pill" id="todayStatus">Open</div></div>
+      <p class="goal-line">Commitment: 30 minutes seated, unguided observer practice every day from <strong>July 1</strong> through <strong>December 31, 2026</strong>.</p>
+      <p class="anchor-line" id="patternLine">Patterns will appear as your data gathers.</p>
+    </section>
+
+    <section class="onboarding" id="onboarding" hidden aria-label="First launch setup">
+      <div class="onboarding-panel">
+        <p class="label">First Launch</p>
+        <h2>Did you begin before installing the app?</h2>
+        <p>The default journey is July 1, 2026 through December 31, 2026. Backfill exists because the practice may have started before this app did.</p>
+        <div class="onboarding-actions">
+          <button class="primary-button" type="button" data-start-choice="july1">Yes, I started July 1, 2026</button>
+          <button class="secondary-button" type="button" data-start-choice="today">No, start today</button>
+        </div>
+        <form id="customStartForm" class="custom-start-form">
+          <label class="field"><span>Choose a different start date</span><input id="customStartDate" type="date" min="2026-07-01" max="2026-12-31"></label>
+          <button class="secondary-button" type="submit">Use This Start Date</button>
+        </form>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="App sections">
+      <button class="tab" type="button" data-view="start">Start</button>
+      <button class="tab active" type="button" data-view="sit">Sit</button>
+      <button class="tab" type="button" data-view="backfill">Backfill</button>
+      <button class="tab" type="button" data-view="wild">Wild</button>
+      <button class="tab" type="button" data-view="sticky">Sticky</button>
+      <button class="tab" type="button" data-view="review">Review</button>
+      <button class="tab" type="button" data-view="dashboard">Links</button>
+      <button class="tab" type="button" data-view="badges">Badges</button>
+      <button class="tab" type="button" data-view="rules">Rules</button>
+      <button class="tab" type="button" data-view="definitions">Terms</button>
+      <button class="tab" type="button" data-view="resources">Practice</button>
+      <button class="tab" type="button" data-view="evidence">Evidence</button>
+    </nav>
+
+    <section class="view" id="start" aria-label="Start Here">
+      <div class="section-heading"><h2>Start Here</h2></div>
+      <div class="rules-list">
+        <article><strong>What this app is</strong><p>A quiet tracker for seeing whether the daily Seat is associated with more witnessing in ordinary life, in your own data.</p></article>
+        <article><strong>Core commitment</strong><p>30 minutes seated, unguided observer practice every day from July 1, 2026 through December 31, 2026.</p></article>
+        <article><strong>What counts</strong><p>A completed sit is at least 30 minutes seated, unguided observer practice on a real practice date.</p></article>
+        <article><strong>How to use an anchor</strong><p>Choose a stable cue that regularly leads into the Seat. The cue supports the practice; it is not the practice itself.</p></article>
+        <article><strong>How to backfill</strong><p>Use Backfill for any real practice from July 1, 2026 through today. Future dates cannot be logged.</p></article>
+        <article><strong>Witness in the Wild</strong><p>Use quick check-ins to notice whether observing shows up outside the formal sit, during ordinary life.</p></article>
+        <article><strong>Badges</strong><p>Badges mark practice exposure and research-linked capacities. They do not claim guaranteed outcomes.</p></article>
+      </div>
+    </section>
+
+    <section class="view active" id="sit" aria-label="Formal sit log">
+      <form class="checkin-form" id="sitForm">
+        <label class="field"><span>Seated minutes</span><input id="seatedMinutes" type="number" min="0" max="240" step="1" value="30"></label>
+        <label class="check-row"><input id="anchorUsed" type="checkbox"><span>I used an anchor</span></label>
+        <label class="field"><span>Anchor type</span><select id="anchorType"><option value="afterWaking">After waking</option><option value="afterTea">After tea</option><option value="afterShower">After shower</option><option value="beforePhone">Before checking phone</option><option value="beforeBed">Before bed</option><option value="journaling">Journaling anchor</option><option value="other">Other</option></select></label>
+        <label class="field"><span>Friction level</span><select id="frictionLevel"><option value="none">None</option><option value="mild">Mild</option><option value="moderate">Moderate</option><option value="strong">Strong</option><option value="veryStrong">Very strong</option></select></label>
+        <label class="field"><span>Effort rating</span><select id="effortRating"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></label>
+        <fieldset class="score-grid"><legend>After the sit</legend><label class="field"><span>Observer score</span><input id="postSitObserverScore" type="number" min="0" max="4" step="1" value="2"></label><label class="field"><span>Thought stickiness</span><input id="postSitThoughtStickiness" type="number" min="0" max="4" step="1" value="2"></label></fieldset>
+        <label class="field"><span>Reflection</span><textarea id="sitReflection" maxlength="220" placeholder="What was noticed after the sit?"></textarea></label>
+        <button class="primary-button" type="submit" id="sitButton">Log Today's Sit</button>
+      </form>
+
+      <section class="support-panel" aria-label="Support practice logging">
+        <div class="section-heading"><h2>Support Practice</h2></div>
+        <p>Support practices are tracked as context. They do not replace the 30-minute seated observer practice.</p>
+        <form class="support-form" id="supportForm">
+          <label class="field"><span>Type</span><select id="supportType"><option value="walkingMeditation">Walking meditation</option><option value="breathwork">Breathwork</option><option value="prayer">Prayer</option><option value="yoga">Yoga</option><option value="journaling">Journaling</option><option value="reading">Reading</option><option value="other">Other</option></select></label>
+          <label class="field"><span>Minutes</span><input id="supportMinutes" type="number" min="1" max="240" step="1" value="10"></label>
+          <label class="field"><span>Reflection</span><textarea id="supportReflection" maxlength="160" placeholder="How it supported witnessing"></textarea></label>
+          <button class="secondary-button" type="submit">Log Support</button>
+        </form>
+      </section>
+
+      <div class="stats-grid">
+        <article><span>Completed Sits</span><strong id="completed">0</strong><small id="completedDetail">of 184</small></article>
+        <article><span>Active Streak</span><strong id="streak">0</strong><small>through latest completed day</small></article>
+        <article><span>Progress</span><strong id="progressPct">0%</strong><small>journey completion</small></article>
+        <article><span>Witness Transfer</span><strong id="transferScore">--</strong><small>daily-life average</small></article>
+        <article><span>Stickiness</span><strong id="stickinessScore">--</strong><small>lower may suggest less grip</small></article>
+        <article><span>Recovery</span><strong id="recoveryScore">--</strong><small>average time band</small></article>
+      </div>
+    </section>
+
+    <section class="view" id="backfill" aria-label="Backfill seated practice">
+      <div class="section-heading"><h2>Backfill</h2></div>
+      <p class="research-note">Backfill is part of the path because the goal began July 1 before the app existed. Backfilled sits count when they reflect a real completed practice.</p>
+      <form class="checkin-form" id="backfillForm">
+        <label class="field"><span>Practice date</span><input id="backfillDate" type="date" min="2026-07-01"></label>
+        <label class="field"><span>Seated minutes</span><input id="backfillMinutes" type="number" min="0" max="240" step="1" value="30"></label>
+        <label class="check-row"><input id="backfillAnchorUsed" type="checkbox"><span>I used an anchor</span></label>
+        <label class="field"><span>Anchor type</span><select id="backfillAnchorType"><option value="afterWaking">After waking</option><option value="journaling">10 minutes journaling</option><option value="afterBreathwork">After breathwork</option><option value="afterWalk">After walk</option><option value="afterTea">After tea or coffee</option><option value="beforePhone">Before checking phone</option><option value="beforeBed">Before bed</option><option value="other">Other</option></select></label>
+        <label class="field"><span>Friction level</span><select id="backfillFrictionLevel"><option value="none">None</option><option value="mild">Mild</option><option value="moderate">Moderate</option><option value="strong">Strong</option><option value="veryStrong">Very strong</option></select></label>
+        <label class="field"><span>Effort rating</span><select id="backfillEffortRating"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></label>
+        <fieldset class="score-grid"><legend>After the sit</legend><label class="field"><span>Observer score</span><input id="backfillObserverScore" type="number" min="0" max="4" step="1" value="2"></label><label class="field"><span>Thought stickiness</span><input id="backfillThoughtStickiness" type="number" min="0" max="4" step="1" value="2"></label></fieldset>
+        <label class="field"><span>Reflection</span><textarea id="backfillReflection" maxlength="220" placeholder="What do you remember about the practice?"></textarea></label>
+        <button class="primary-button" type="submit">Save Backfilled Sit</button>
+      </form>
+      <div class="log-list" id="backfillList"></div>
+    </section>
+
+    <section class="view" id="wild" aria-label="Witness in the Wild">
+      <div class="section-heading"><h2>Witness in the Wild</h2></div>
+      <p class="research-note">A quick daily-life check-in. The Witness Transfer Score is the average of the four 0-4 ratings.</p>
+      <form class="checkin-form" id="wildForm">
+        <label class="field"><span>Time of day</span><input id="wildTime" type="time"></label>
+        <label class="field"><span>Context</span><select id="wildContext"><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option><option value="userTriggered">User-triggered</option></select></label>
+        <fieldset class="score-grid"><legend>Witnessing in ordinary life</legend><label class="field"><span>Thought as thought</span><input id="noticedThoughtAsThought" type="number" min="0" max="4" value="2"></label><label class="field"><span>Emotion before reaction</span><input id="noticedEmotionBeforeReaction" type="number" min="0" max="4" value="2"></label><label class="field"><span>Body signal</span><input id="noticedBodySignal" type="number" min="0" max="4" value="2"></label><label class="field"><span>Paused before acting</span><input id="pausedBeforeActing" type="number" min="0" max="4" value="2"></label></fieldset>
+        <label class="field"><span>Note</span><textarea id="wildNote" maxlength="180" placeholder="What was witnessed in the day?"></textarea></label>
+        <button class="primary-button" type="submit">Log Wild Check-In</button>
+      </form>
+      <div class="log-list" id="wildList"></div>
+    </section>
+
+    <section class="view" id="sticky" aria-label="Sticky Thought Log">
+      <div class="section-heading"><h2>Sticky Thought Log</h2></div>
+      <p class="research-note">Use this when a thought grips attention outside meditation. The app watches patterns in believability, repetition, charge, body intensity, and recovery.</p>
+      <form class="checkin-form" id="thoughtForm">
+        <label class="field"><span>Time</span><input id="thoughtTime" type="time"></label>
+        <label class="field"><span>Theme</span><select id="thoughtTheme"><option value="selfCriticism">Self-criticism</option><option value="fear">Fear</option><option value="resentment">Resentment</option><option value="planning">Planning</option><option value="comparison">Comparison</option><option value="regret">Regret</option><option value="body">Body</option><option value="relationship">Relationship</option><option value="work">Work</option><option value="spiritualWorry">Spiritual worry</option><option value="other">Other</option></select></label>
+        <fieldset class="score-grid"><legend>Thought grip</legend><label class="field"><span>Believability</span><input id="believability" type="number" min="0" max="4" value="2"></label><label class="field"><span>Repetition</span><input id="repetition" type="number" min="0" max="4" value="2"></label><label class="field"><span>Emotional charge</span><input id="emotionalCharge" type="number" min="0" max="4" value="2"></label><label class="field"><span>Body intensity</span><input id="bodyIntensity" type="number" min="0" max="4" value="2"></label></fieldset>
+        <label class="field"><span>Recovery time</span><select id="recoveryTime"><option value="under1Min">Under 1 min</option><option value="oneToFiveMin">1-5 min</option><option value="fiveToFifteenMin">5-15 min</option><option value="fifteenToSixtyMin">15-60 min</option><option value="overOneHour">Over 1 hour</option></select></label>
+        <label class="field"><span>Witnessed when</span><select id="witnessedWhen"><option value="whileHappening">While happening</option><option value="afterTheFact">After the fact</option><option value="notYet">Not yet</option></select></label>
+        <label class="field"><span>Response</span><select id="response"><option value="reactedAutomatically">Reacted automatically</option><option value="paused">Paused</option><option value="choseDeliberately">Chose deliberately</option><option value="stillCaught">Still caught</option></select></label>
+        <label class="field"><span>What helped</span><select id="whatHelped"><option value="breath">Breath</option><option value="naming">Naming</option><option value="journaling">Journaling</option><option value="walking">Walking</option><option value="prayer">Prayer</option><option value="pausing">Pausing</option><option value="nothing">Nothing</option><option value="other">Other</option></select></label>
+        <label class="field"><span>Note</span><textarea id="thoughtNote" maxlength="220" placeholder="What was noticed about the sticky thought?"></textarea></label>
+        <button class="primary-button" type="submit">Log Sticky Thought</button>
+      </form>
+      <div class="log-list" id="thoughtList"></div>
+    </section>
+
+    <section class="view" id="review" aria-label="Weekly Pattern Review">
+      <div class="section-heading"><h2>Weekly Pattern Review</h2><button class="text-button" id="resetApp" type="button">Reset</button></div>
+      <p class="research-note">A weekly descriptive review. These are associations in your data, not claims about cause.</p>
+      <div class="metric-list" id="weeklyReview"></div>
+    </section>
+
+    <section class="view" id="dashboard" aria-label="Correlation Dashboard">
+      <div class="section-heading"><h2>Correlation Dashboard</h2></div>
+      <p class="research-note">Cautious language is intentional: the app notices links, correlations, and patterns in your own records.</p>
+      <div class="metric-list" id="correlationDashboard"></div>
+    </section>
+
+    <section class="view" id="badges" aria-label="Transfer badges">
+      <div class="section-heading"><h2>Transfer Badges</h2></div>
+      <p class="research-note">Badges include practice-exposure milestones and transfer patterns tied to peer-reviewed constructs or study methods. They mark completed Seats and patterns in your data, not guaranteed outcomes.</p>
+      <div class="benefit-list" id="badgeList"></div>
+    </section>
+
+    <section class="view" id="rules" aria-label="Rules">
+      <div class="section-heading"><h2>Rules</h2></div>
+      <div class="rules-list" id="rulesList"></div>
+    </section>
+
+    <section class="view" id="definitions" aria-label="Definitions">
+      <div class="section-heading"><h2>Definitions</h2></div>
+      <div class="rules-list" id="definitionsList"></div>
+    </section>
+
+    <section class="view" id="resources" aria-label="Meditation Resource Library">
+      <div class="section-heading"><h2>Meditation Resources</h2></div>
+      <p class="research-note">Practice notes and resources for the Seat. These are educational supports, not medical advice.</p>
+      <div class="evidence-list" id="resourceList"></div>
+    </section>
+
+    <section class="view" id="evidence" aria-label="Evidence library">
+      <div class="section-heading"><h2>Evidence Library</h2></div>
+      <p class="research-note">These sources inform the measurement language. The app remains a personal tracker, not a clinical instrument.</p>
+      <div class="evidence-list" id="evidenceList"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

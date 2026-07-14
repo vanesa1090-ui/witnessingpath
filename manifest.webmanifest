@@ -1,0 +1,17 @@
+{
+  "name": "The Witnessing Path",
+  "short_name": "Witnessing Path",
+  "description": "A quiet tracker for noticing whether seated observer practice is associated with witnessing in ordinary life.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f8f3",
+  "theme_color": "#425f56",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
